@@ -1,0 +1,4 @@
+kafka/
+data/
+**/target/
+*.log

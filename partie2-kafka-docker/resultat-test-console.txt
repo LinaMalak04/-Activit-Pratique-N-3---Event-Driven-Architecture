@@ -1,0 +1,17 @@
+=== Creation du topic T1 dans le broker Docker ===
+Created topic T1.
+Topic: T1	TopicId: lQ85VrssTOihFIbtayBFFQ	PartitionCount: 1	ReplicationFactor: 1	Configs: 
+	Topic: T1	Partition: 0	Leader: 1	Replicas: 1	Isr: 1
+
+=== kafka-console-producer : envoi de 3 messages ===
+(3 messages envoyes)
+
+=== kafka-console-consumer : lecture depuis le debut ===
+Bonjour depuis Docker
+Message 2
+Message 3 : test du TP3
+Processed a total of 3 messages
+
+=== Meme test depuis la machine (outils Kafka locaux) via localhost:9093 ===
+Message envoye depuis Windows vers le broker Docker
+Processed a total of 4 messages

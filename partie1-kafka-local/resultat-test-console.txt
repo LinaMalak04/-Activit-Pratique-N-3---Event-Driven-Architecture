@@ -1,0 +1,12 @@
+﻿=== Creation du topic T1 ===
+Created topic T1.
+Topic: T1	TopicId: 6TdrJ5gOTBa2OoheVvPZRQ	PartitionCount: 1	ReplicationFactor: 1	Configs: 
+	Topic: T1	Partition: 0	Leader: 0	Replicas: 0	Isr: 0	Elr: N/A	LastKnownElr: N/A
+
+=== kafka-console-producer : envoi de 3 messages dans T1 ===
+
+=== kafka-console-consumer : lecture de T1 depuis le debut ===
+Bonjour Kafka 
+Message 2 depuis le producer 
+Message 3 : test du TP3 
+Processed a total of 3 messages
