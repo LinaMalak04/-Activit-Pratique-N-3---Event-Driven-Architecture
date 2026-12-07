@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Analytics temps réel - Kafka Streams</title>
+    <script src="js/smoothie.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; background: #f4f6f8; color: #222; }
+        h1 { font-size: 22px; margin-bottom: 4px; }
+        p.info { color: #666; margin-top: 0; }
+        #chart { background: #111; border-radius: 6px; }
+        .legend span { display: inline-block; margin-right: 18px; font-weight: bold; }
+        table { border-collapse: collapse; margin-top: 15px; background: #fff; }
+        th, td { border: 1px solid #ccc; padding: 6px 18px; text-align: center; }
+        th { background: #e9ecef; }
+        #status { font-size: 13px; color: #888; }
+    </style>
+</head>
+<body>
+<h1>Nombre de visites par page (fenêtre de 5 secondes)</h1>
+<p class="info">Supplier &rarr; topic T3 &rarr; Kafka Streams (filtre, groupBy, fenêtre, count) &rarr; store <code>page-count</code> &rarr; /analytics (SSE)</p>
+<div class="legend" id="legend"></div>
+<canvas id="chart" width="900" height="300"></canvas>
+<table>
+    <thead><tr><th>Page</th><th>Visites (5 s)</th></tr></thead>
+    <tbody id="values"></tbody>
+</table>
+<p id="status">Connexion…</p>
+
+<script>
+    const pages = ["P1", "P2"];
+    const colors = { P1: "#00d26a", P2: "#ff6b6b" };
+    const series = {};
+    const chart = new SmoothieChart({ tooltip: true, minValue: 0, grid: { strokeStyle: "#333", verticalSections: 5 } });
+    chart.streamTo(document.getElementById("chart"), 1000);
+
+    pages.forEach(p => {
+        series[p] = new TimeSeries();
+        chart.addTimeSeries(series[p], { strokeStyle: colors[p], lineWidth: 3 });
+        document.getElementById("legend").innerHTML += `<span style="color:${colors[p]}">&#9632; ${p}</span>`;
+    });
+
+    const source = new EventSource("/analytics");
+    source.onopen = () => document.getElementById("status").textContent = "Connecté au flux /analytics";
+    source.onerror = () => document.getElementById("status").textContent = "Flux interrompu, reconnexion…";
+    source.onmessage = event => {
+        const data = JSON.parse(event.data);
+        const now = new Date().getTime();
+        pages.forEach(p => series[p].append(now, data[p] || 0));
+        document.getElementById("values").innerHTML = pages
+            .map(p => `<tr><td>${p}</td><td>${data[p] || 0}</td></tr>`).join("");
+        document.getElementById("status").textContent = "Dernière mise à jour : " + new Date().toLocaleTimeString();
+    };
+</script>
+</body>
+</html>

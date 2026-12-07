@@ -1,0 +1,29 @@
+=== GET /publish/T2/P1 et /publish/T2/P2 (Producer via RestController) ===
+{"name":"P1","user":"U2","date":"2026-12-07T00:40:07.989+00:00","duration":7424}
+{"name":"P2","user":"U2","date":"2026-12-07T00:40:08.035+00:00","duration":1692}
+
+=== Logs du Consumer (topic T2) ===
+Consumer T2 -> PageEvent(name=P1, user=U2, date=Mon Dec 07 01:40:07 WEST 2026, duration=7424)
+Consumer T2 -> PageEvent(name=P2, user=U2, date=Mon Dec 07 01:40:08 WEST 2026, duration=1692)
+
+=== GET /analytics (Server-Sent Events), 6 secondes ===
+data:{"P1":14,"P2":11}
+data:{"P1":13,"P2":11}
+data:{"P1":12,"P2":12}
+data:{"P1":12,"P2":12}
+data:{"P1":10,"P2":14}
+
+=== Topic T3 (Supplier, un evenement toutes les 200 ms) : 5 messages ===
+{"name":"P1","user":"U2","date":"2026-12-07T00:40:17.316+00:00","duration":1146}
+{"name":"P1","user":"U1","date":"2026-12-07T00:40:17.523+00:00","duration":5970}
+{"name":"P2","user":"U2","date":"2026-12-07T00:40:17.730+00:00","duration":6130}
+{"name":"P2","user":"U1","date":"2026-12-07T00:40:17.936+00:00","duration":6710}
+{"name":"P2","user":"U1","date":"2026-12-07T00:40:18.142+00:00","duration":3746}
+
+=== Topic T4 (resultat Kafka Streams : page + fenetre = nombre de visites) : 6 messages ===
+P2 2026-12-07T00:40:15Z -> 2026-12-07T00:40:20Z=14
+P2 2026-12-07T00:40:16Z -> 2026-12-07T00:40:21Z=13
+P2 2026-12-07T00:40:17Z -> 2026-12-07T00:40:22Z=11
+P2 2026-12-07T00:40:18Z -> 2026-12-07T00:40:23Z=8
+P2 2026-12-07T00:40:19Z -> 2026-12-07T00:40:24Z=5
+P2 2026-12-07T00:40:16Z -> 2026-12-07T00:40:21Z=14
